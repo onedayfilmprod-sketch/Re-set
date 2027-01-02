@@ -1,0 +1,62 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="RE:SET">
+<meta name="theme-color" content="#ffffff"><title>RE:SET</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Unbounded:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light;--k:#1d1b33;--g:#77748f;--l:#e8e6f2;--p:#7b2cff;--r:#e5484d;--ok:#12965f;--a:#ff5a36;--bg:#f5f4fb}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--k);font:500 15px/1.35 Manrope,-apple-system,sans-serif;-webkit-user-select:none;user-select:none;padding:calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 96px);max-width:480px;margin:auto;touch-action:manipulation}
+h2,.cond{font-family:Unbounded,Manrope,sans-serif;font-weight:800;line-height:1.25}
+h1{margin-bottom:12px}h1 svg{display:block;width:100%;height:auto;font:800 24px Unbounded,Manrope,sans-serif;fill:var(--k)}
+h2{font-size:18px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.s{font-size:12px;color:var(--g)}
+#hud,#days{background:#fff;border-radius:20px;padding:14px;box-shadow:0 4px 16px #3b2f8014}
+#nick{font-size:18px;min-width:0;overflow-wrap:anywhere}#xp{font-size:16px;color:#4b5cff;white-space:nowrap}.lox{color:var(--p)}.pos{color:var(--ok)}
+.bar{height:10px;background:var(--l);border-radius:9px;overflow:hidden;margin:8px 0 5px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#4b5cff,#9b5cff);transition:width .5s}
+.fx{display:inline-block;border-radius:20px;padding:4px 10px;margin:8px 6px 0 0;font-size:12px;font-weight:700;background:#f1e9ff;color:var(--p);font-variant-numeric:tabular-nums}.b{background:#fff0e0;color:#c75a00}
+#days{margin-top:10px;padding:6px 14px}.day{padding:6px 0;font-size:14px}.day+.day{border-top:1px solid var(--l)}.day>span:last-child{display:flex;gap:5px;font-size:18px}.off{opacity:.18;filter:grayscale(1)}
+#streak{margin:10px 4px 0}
+button{font:800 15px Manrope,-apple-system,sans-serif;border:0;background:#fff;color:var(--k);border-radius:16px;padding:14px;width:100%;box-shadow:0 3px 10px #3b2f801a;transition:transform .1s}
+button:active{transform:scale(.96)}button:disabled{opacity:.4}
+#big{display:block;width:min(48vw,190px);height:min(48vw,190px);border-radius:50%;background:var(--a);color:#fff;font:800 22px Unbounded,Manrope,sans-serif;margin:18px auto;box-shadow:0 0 0 10px #ff5a3626,0 12px 28px #ff5a3659}
+.stack{display:grid;gap:10px}.home{grid-template-columns:1fr 1fr}.home button{color:#fff;background:var(--ok)}.home button+button{background:#fff;color:var(--r)}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 4px calc(env(safe-area-inset-bottom) + 8px);box-shadow:0 -4px 16px #3b2f8014}
+nav button{box-shadow:none;font-size:11px;line-height:1.2;padding:2px;border-radius:10px}nav span{display:block;font-size:20px;margin-bottom:3px}
+#sheet,#over{position:fixed;inset:0;background:var(--bg);display:none;overflow:auto;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 24px)}
+#sheet{z-index:2}#sheet>.row{margin-bottom:16px}#sheet>.row button{width:auto;padding:10px 14px;font-size:13px;flex:none}
+#over{z-index:3;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
+.item{background:#fff;border-radius:14px;padding:10px 12px;margin-bottom:8px}.item>:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
+.item button{width:40px;height:40px;flex:none;padding:0;background:var(--bg);box-shadow:none}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--l);padding:5px;border-radius:18px;margin-bottom:12px}.tabs button{background:none;box-shadow:none;padding:11px 4px}.tabs .on{background:#fff}
+.add{display:flex;gap:8px;margin-bottom:16px}.add button{width:56px;flex:none;background:var(--ok);color:#fff;font-size:26px;padding:0}
+input{font:500 16px Manrope,-apple-system,sans-serif;color:var(--k);background:#fff;width:100%;min-width:0;padding:14px;border:2px solid var(--l);border-radius:16px;-webkit-user-select:text;user-select:text}input:focus{outline:0;border-color:#4b5cff}
+#sheet>input{margin-bottom:10px}
+#num{font-size:110px;line-height:1.1;color:var(--a);font-variant-numeric:tabular-nums}#over button{max-width:280px}
+#toast{position:fixed;z-index:4;left:16px;right:16px;top:calc(env(safe-area-inset-top) + 10px);background:var(--ok);color:#fff;padding:14px;border-radius:16px;text-align:center;font-weight:800;display:none}
+#toast.bad{background:var(--r)}.flash{animation:pop .6s}.red{color:var(--r)!important;animation:pop .6s}
+@keyframes pop{40%{transform:scale(1.15)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+body{background:radial-gradient(120% 50% at 50% 0,#ebe8ff,var(--bg)) fixed}
+#hud{border-radius:24px;padding:16px;border:1px solid #fff}#badge{width:48px;height:48px;flex:none;border-radius:16px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#4b5cff,#9b5cff);font:800 15px Unbounded,sans-serif}
+.who{flex:1;min-width:0}#nick{display:block}
+#days{background:none;box-shadow:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#fff;border-radius:20px;padding:12px 14px;box-shadow:0 4px 16px #3b2f8014}.stat b{font:800 28px Unbounded,sans-serif;display:block}
+.seg{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:6px}.seg i{height:6px;border-radius:6px;background:var(--l)}.seg .on{background:currentColor}
+#big{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:18px;background:linear-gradient(145deg,#ff7a45,#ff3d2e);box-shadow:0 0 0 10px #ff5a3621,0 0 0 22px #ff5a360d,0 16px 34px #ff3d2e59;margin:26px auto}#big .i{width:44px;height:44px}
+.home button{display:flex;align-items:center;justify-content:center;gap:6px;padding:15px 6px;border-radius:18px;font-size:14px}
+nav{left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 8px);padding:10px 4px;border-radius:24px;box-shadow:0 8px 28px #3b2f8029;max-width:456px;margin:auto}nav span{height:24px;color:#4b5cff}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tiles button{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 8px;border-radius:22px;overflow-wrap:anywhere}.tiles .i{width:34px;height:34px;color:#4b5cff}
+.picker{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;background:#fff;border-radius:18px;padding:8px;margin-bottom:16px;max-height:190px;overflow:auto}.picker button{box-shadow:none;padding:0;height:44px;display:grid;place-items:center;border-radius:12px;color:var(--g)}.picker .on{background:#4b5cff;color:#fff}
+.item .ico{flex:none;width:40px;height:40px;border-radius:12px;background:#eeecff;color:#4b5cff;display:grid;place-items:center}.item>.ico+*{flex:1;min-width:0;overflow-wrap:anywhere}.add button{display:grid;place-items:center}
+</style></head><body>
+<h1 aria-label="Импульс иди на хуй"><svg viewBox="0 0 360 32"><text x="0" y="25" textLength="360" lengthAdjust="spacingAndGlyphs">ИМПУЛЬС ИДИ НА ХУЙ</text></svg></h1>
+<div id="hud"><div class="row"><div id="badge"></div><div class="who"><b id="nick" class="cond"></b><div id="lvl" class="s"></div></div><span id="xp" class="cond"></span></div>
+<div class="bar"><i id="prog"></i></div><div id="next" class="s"></div><div id="fx"></div></div>
+<div id="days"></div><p id="streak" class="row" style="margin-top:10px"></p>
+<button id="big" class="cond" onclick="pick('imp')"><i data-i="zap"></i>ИМПУЛЬС</button>
+<div class="stack home"><button onclick="pick('good')"><i data-i="check"></i>ПОЛЕЗНОЕ</button><button onclick="pick('post')"><i data-i="x"></i>ПРОЕБАЛСЯ</button></div>
+<nav><button onclick="histView()"><span data-i="history"></span>История</button><button id="mbtn" onclick="monthNow()"><span data-i="trophy"></span>ИТОГИ МЕСЯЦА</button><button onclick="lists()"><span data-i="list"></span>Списки</button><button onclick="settings()"><span data-i="settings"></span>Настройки</button></nav>
+<div id="sheet"></div><div id="over"></div><div id="toast"></div>
+<script src="data.js"></script><script src="icons.js"></script><script src="app.js"></script></body></html>
